@@ -255,3 +255,6 @@ if (global.player_dead && room != rMain_menu) {
         }
     }
 }
+
+// Handle parallax for both worlds
+
