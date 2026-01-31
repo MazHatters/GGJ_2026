@@ -7,3 +7,6 @@ if (!variable_global_exists("fps_cap")) {
 // Initialize pause system
 global.game_paused = false;
 global.pause_showing_settings = false;
+
+// Initialize death state
+global.player_dead = false;

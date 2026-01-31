@@ -1,1 +1,4 @@
-targetroom = rTutorial_2;
+//targetx = ;
+//targety = ;
+
+targetroom = rBoss;

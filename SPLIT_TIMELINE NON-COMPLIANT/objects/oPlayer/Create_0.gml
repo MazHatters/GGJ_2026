@@ -1,6 +1,9 @@
 movex = 0;
 movey = 0;
 
+// FORCE TOP DEPTH
+depth = -9999;
+
 movespd = 15;
 grav = 1.2;
 fast_fall_speed = 2.5; // Extra downward acceleration when holding S

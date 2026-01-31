@@ -168,3 +168,89 @@ if (global.game_paused && room != rMain_menu && room != rPause_menu) {
         }
     }
 }
+
+// Draw death screen overlay when player is dead
+if (global.player_dead && room != rMain_menu) {
+    var _gui_w = display_get_gui_width();
+    var _gui_h = display_get_gui_height();
+    var _center_x = _gui_w / 2;
+    
+    // Draw grey/desaturated overlay to create death effect
+    draw_set_color(c_gray);
+    draw_set_alpha(0.8);
+    draw_rectangle(0, 0, _gui_w, _gui_h, false);
+    draw_set_alpha(1);
+    
+    // Get mouse position in GUI coordinates
+    var _mx = device_mouse_x_to_gui(0);
+    var _my = device_mouse_y_to_gui(0);
+    var _clicked = mouse_check_button_pressed(mb_left);
+    
+    // Draw "Timelines corrupted" text
+    draw_set_color(c_white);
+    draw_set_halign(fa_center);
+    draw_set_valign(fa_middle);
+    draw_text_transformed(_center_x, 250, "Timelines corrupted", 2, 2, 0);
+    
+    // Button scale factors (based on sprite size)
+    var _sprite_w = sprite_get_width(sButton_normal);
+    var _sprite_h = sprite_get_height(sButton_normal);
+    var _scale_x = 8;
+    var _scale_y = 1.5;
+    var _button_w = _sprite_w * _scale_x;
+    var _button_h = _sprite_h * _scale_y;
+    
+    // Death screen buttons
+    var _death_buttons = [
+        {y: 400, text: "Restart", action: 0},
+        {y: 500, text: "Main Menu", action: 1}
+    ];
+    
+    // Draw each button using sprites
+    for (var i = 0; i < array_length(_death_buttons); i++) {
+        var _button = _death_buttons[i];
+        var _bx = _center_x - _button_w / 2;
+        var _by = _button.y - _button_h / 2;
+        
+        // Check if mouse is hovering
+        var _hovering = point_in_rectangle(_mx, _my, _bx, _by, _bx + _button_w, _by + _button_h);
+        
+        // Draw button sprite
+        var _spr = _hovering ? sButton_hover : sButton_normal;
+        draw_sprite_ext(_spr, 0, _center_x, _button.y, _scale_x, _scale_y, 0, c_white, 1);
+        
+        // Draw button text
+        draw_set_halign(fa_center);
+        draw_set_valign(fa_middle);
+        draw_set_color(c_white);
+        draw_text(_center_x, _button.y, _button.text);
+        
+        // Handle click
+        if (_hovering && _clicked) {
+            switch (_button.action) {
+                case 0:  // Restart
+                    // Reset player to spawn position for this room
+                    if (instance_exists(oPlayer)) {
+                        var _room_key = string(room);
+                        if (variable_instance_exists(oPlayer, "spawn_positions") && ds_map_exists(oPlayer.spawn_positions, _room_key)) {
+                            var _spawn = oPlayer.spawn_positions[? _room_key];
+                            oPlayer.x = _spawn.spawn_x;
+                            oPlayer.y = _spawn.spawn_y;
+                            oPlayer.movex = 0;
+                            oPlayer.movey = 0;
+                        }
+                    }
+                    global.player_dead = false;
+                    break;
+                case 1:  // Main Menu
+                    // Destroy persistent player before going to main menu
+                    if (instance_exists(oPlayer)) {
+                        instance_destroy(oPlayer);
+                    }
+                    global.player_dead = false;
+                    room_goto(rMain_menu);
+                    break;
+            }
+        }
+    }
+}

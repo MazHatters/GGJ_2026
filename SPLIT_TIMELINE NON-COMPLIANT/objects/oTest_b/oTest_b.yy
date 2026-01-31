@@ -28,8 +28,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"sTest_b",
-    "path":"sprites/sTest_b/sTest_b.yy",
+    "name":"sFantasy_tile",
+    "path":"sprites/sFantasy_tile/sFantasy_tile.yy",
   },
   "spriteMaskId":null,
   "visible":true,

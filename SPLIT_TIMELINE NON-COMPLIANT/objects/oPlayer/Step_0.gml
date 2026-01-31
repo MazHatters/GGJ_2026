@@ -1,6 +1,15 @@
 // Exit if game is paused
 if (global.game_paused) exit;
 
+// Exit and hide player if dead
+if (global.player_dead) {
+    visible = false;
+    exit;
+}
+
+else if (!global.player_dead)
+	visible = true;
+
 var left = keyboard_check(ord("A")) || keyboard_check(vk_left);
 var right = keyboard_check(ord("D")) || keyboard_check(vk_right);
 var jump = keyboard_check(ord("W")) || keyboard_check(vk_up);
