@@ -9,8 +9,8 @@
   "name":"oPlayer",
   "overriddenProperties":[],
   "parent":{
-    "name":"Main objects",
-    "path":"folders/Main objects.yy",
+    "name":"Global world",
+    "path":"folders/Global world.yy",
   },
   "parentObjectId":null,
   "persistent":false,
