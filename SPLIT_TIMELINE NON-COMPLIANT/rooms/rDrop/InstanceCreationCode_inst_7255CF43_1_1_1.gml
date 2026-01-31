@@ -1,4 +1,4 @@
-//targetx = ;
-//targety = ;
+targetx = 1664;
+targety = 128;
 
-targetroom = rBoss;
+targetroom = rConnect;

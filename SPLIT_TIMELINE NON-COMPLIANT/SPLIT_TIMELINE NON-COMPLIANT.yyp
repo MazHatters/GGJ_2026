@@ -51,6 +51,7 @@
     {"id":{"name":"oWarp","path":"objects/oWarp/oWarp.yy",},},
     {"id":{"name":"oWorld_swap","path":"objects/oWorld_swap/oWorld_swap.yy",},},
     {"id":{"name":"rBoss","path":"rooms/rBoss/rBoss.yy",},},
+    {"id":{"name":"rConnect","path":"rooms/rConnect/rConnect.yy",},},
     {"id":{"name":"rDrop","path":"rooms/rDrop/rDrop.yy",},},
     {"id":{"name":"rMain_menu","path":"rooms/rMain_menu/rMain_menu.yy",},},
     {"id":{"name":"rPause_menu","path":"rooms/rPause_menu/rPause_menu.yy",},},
@@ -91,6 +92,7 @@
     {"roomId":{"name":"rPuzzle","path":"rooms/rPuzzle/rPuzzle.yy",},},
     {"roomId":{"name":"rDrop","path":"rooms/rDrop/rDrop.yy",},},
     {"roomId":{"name":"rBoss","path":"rooms/rBoss/rBoss.yy",},},
+    {"roomId":{"name":"rConnect","path":"rooms/rConnect/rConnect.yy",},},
   ],
   "templateType":"game",
   "TextureGroups":[

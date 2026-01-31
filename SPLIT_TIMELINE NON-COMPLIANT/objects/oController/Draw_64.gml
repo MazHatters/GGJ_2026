@@ -146,6 +146,7 @@ if (global.game_paused && room != rMain_menu && room != rPause_menu) {
                                 var _spawn = oPlayer.spawn_positions[? _room_key];
                                 oPlayer.x = _spawn.spawn_x;
                                 oPlayer.y = _spawn.spawn_y;
+								oPlayer.mask_on = false;
                                 oPlayer.movex = 0;
                                 oPlayer.movey = 0;
                             }
