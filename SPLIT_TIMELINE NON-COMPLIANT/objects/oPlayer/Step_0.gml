@@ -61,6 +61,10 @@ for (var i = 0; i < abs(movex); i++)
     // 1. Check Permanent Platforms
     if (place_meeting(_target_x, y, oTest_platforms))
         _collision = true;
+		
+	
+    if (place_meeting(_target_x, y, oDoor))
+        _collision = true;
 
     // 2. Check Mask B (Only when mask is ON)
     if (mask_on && place_meeting(_target_x, y, oTest_b))
@@ -87,6 +91,9 @@ for (var i = 0; i < abs(movey); i++)
     var _collision = false;
 
     if (place_meeting(x, _target_y, oTest_platforms))
+        _collision = true;
+		
+    if (place_meeting(x, _target_y, oDoor))
         _collision = true;
 
     if (mask_on && place_meeting(x, _target_y, oTest_b))
