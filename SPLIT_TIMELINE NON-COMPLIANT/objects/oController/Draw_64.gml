@@ -1,5 +1,5 @@
 // Draw pause menu overlay when paused
-if (global.game_paused && room == rPlaystage) {
+if (global.game_paused && room != rMain_menu && room != rPause_menu) {
     var _gui_w = display_get_gui_width();
     var _gui_h = display_get_gui_height();
     var _center_x = _gui_w / 2;
@@ -15,6 +15,10 @@ if (global.game_paused && room == rPlaystage) {
     var _my = device_mouse_y_to_gui(0);
     var _clicked = mouse_check_button_pressed(mb_left);
     
+    // Button scale factors (based on sprite size)
+    var _sprite_w = sprite_get_width(sButton_normal);
+    var _sprite_h = sprite_get_height(sButton_normal);
+    
     // Check if showing settings overlay
     if (global.pause_showing_settings) {
         // Draw "SETTINGS" title
@@ -26,35 +30,34 @@ if (global.game_paused && room == rPlaystage) {
         // Draw "FPS CAP" text
         draw_text(_center_x, 250, "FPS CAP");
         
-        // FPS buttons
-        var _button_w = 160;
-        var _button_h = 48;
+        // FPS buttons - smaller scale for these
+        var _fps_scale_x = 5;
+        var _fps_scale_y = 1.5;
+        var _fps_button_w = _sprite_w * _fps_scale_x;
+        var _fps_button_h = _sprite_h * _fps_scale_y;
+        
         var _fps_buttons = [
-            {x: _center_x - 250, y: 350, text: "30", fps: 30},
+            {x: _center_x - 280, y: 350, text: "30", fps: 30},
             {x: _center_x, y: 350, text: "60", fps: 60},
-            {x: _center_x + 250, y: 350, text: "Uncapped", fps: 0}
+            {x: _center_x + 280, y: 350, text: "Uncapped", fps: 0}
         ];
         
-        // Draw FPS buttons
+        // Draw FPS buttons using sprites
         for (var i = 0; i < array_length(_fps_buttons); i++) {
             var _btn = _fps_buttons[i];
-            var _bx = _btn.x - _button_w / 2;
-            var _by = _btn.y - _button_h / 2;
-            var _hovering = point_in_rectangle(_mx, _my, _bx, _by, _bx + _button_w, _by + _button_h);
+            var _bx = _btn.x - _fps_button_w / 2;
+            var _by = _btn.y - _fps_button_h / 2;
+            var _hovering = point_in_rectangle(_mx, _my, _bx, _by, _bx + _fps_button_w, _by + _fps_button_h);
             var _is_active = (_btn.fps == global.fps_cap);
             
-            // Draw button (inverted if active)
-            if (_is_active) {
-                draw_set_color(c_white);
-                draw_rectangle(_bx, _by, _bx + _button_w, _by + _button_h, false);
-                draw_set_color(c_black);
-            } else {
-                draw_set_color(_hovering ? c_ltgray : c_gray);
-                draw_rectangle(_bx, _by, _bx + _button_w, _by + _button_h, false);
-                draw_set_color(c_white);
-            }
+            // Choose sprite and tint
+            var _spr = _hovering ? sButton_hover : sButton_normal;
+            var _tint = _is_active ? c_lime : c_white;
             
-            draw_rectangle(_bx, _by, _bx + _button_w, _by + _button_h, true);
+            draw_sprite_ext(_spr, 0, _btn.x, _btn.y, _fps_scale_x, _fps_scale_y, 0, _tint, 1);
+            
+            // Draw text
+            draw_set_color(c_white);
             draw_set_halign(fa_center);
             draw_set_valign(fa_middle);
             draw_text(_btn.x, _btn.y, _btn.text);
@@ -73,14 +76,16 @@ if (global.game_paused && room == rPlaystage) {
         
         // Back button
         var _back_y = 550;
-        var _back_bx = _center_x - _button_w / 2;
-        var _back_by = _back_y - _button_h / 2;
-        var _back_hovering = point_in_rectangle(_mx, _my, _back_bx, _back_by, _back_bx + _button_w, _back_by + _button_h);
+        var _back_button_w = _sprite_w * _fps_scale_x;
+        var _back_button_h = _sprite_h * _fps_scale_y;
+        var _back_bx = _center_x - _back_button_w / 2;
+        var _back_by = _back_y - _back_button_h / 2;
+        var _back_hovering = point_in_rectangle(_mx, _my, _back_bx, _back_by, _back_bx + _back_button_w, _back_by + _back_button_h);
         
-        draw_set_color(_back_hovering ? c_ltgray : c_gray);
-        draw_rectangle(_back_bx, _back_by, _back_bx + _button_w, _back_by + _button_h, false);
+        var _back_spr = _back_hovering ? sButton_hover : sButton_normal;
+        draw_sprite_ext(_back_spr, 0, _center_x, _back_y, _fps_scale_x, _fps_scale_y, 0, c_white, 1);
+        
         draw_set_color(c_white);
-        draw_rectangle(_back_bx, _back_by, _back_bx + _button_w, _back_by + _button_h, true);
         draw_set_halign(fa_center);
         draw_set_valign(fa_middle);
         draw_text(_center_x, _back_y, "Back");
@@ -95,9 +100,12 @@ if (global.game_paused && room == rPlaystage) {
         draw_set_valign(fa_middle);
         draw_text(_center_x, 150, "PAUSED");
         
-        // Define button properties
-        var _button_w = 256;
-        var _button_h = 48;
+        // Button scale
+        var _scale_x = 8;
+        var _scale_y = 1.5;
+        var _button_w = _sprite_w * _scale_x;
+        var _button_h = _sprite_h * _scale_y;
+        
         var _buttons = [
             {y: 250, text: "Resume", action: 0},
             {y: 350, text: "Restart", action: 1},
@@ -105,7 +113,7 @@ if (global.game_paused && room == rPlaystage) {
             {y: 550, text: "Quit", action: 3}
         ];
         
-        // Draw each button
+        // Draw each button using sprites
         for (var i = 0; i < array_length(_buttons); i++) {
             var _button = _buttons[i];
             var _bx = _center_x - _button_w / 2;
@@ -114,13 +122,9 @@ if (global.game_paused && room == rPlaystage) {
             // Check if mouse is hovering
             var _hovering = point_in_rectangle(_mx, _my, _bx, _by, _bx + _button_w, _by + _button_h);
             
-            // Draw button background
-            draw_set_color(_hovering ? c_ltgray : c_gray);
-            draw_rectangle(_bx, _by, _bx + _button_w, _by + _button_h, false);
-            
-            // Draw button border
-            draw_set_color(c_white);
-            draw_rectangle(_bx, _by, _bx + _button_w, _by + _button_h, true);
+            // Draw button sprite
+            var _spr = _hovering ? sButton_hover : sButton_normal;
+            draw_sprite_ext(_spr, 0, _center_x, _button.y, _scale_x, _scale_y, 0, c_white, 1);
             
             // Draw button text
             draw_set_halign(fa_center);
@@ -135,15 +139,29 @@ if (global.game_paused && room == rPlaystage) {
                         global.game_paused = false;
                         break;
                     case 1:  // Restart
-                        room_restart();
+                        // Reset player to spawn position for this room
+                        if (instance_exists(oPlayer)) {
+                            var _room_key = string(room);
+                            if (variable_instance_exists(oPlayer, "spawn_positions") && ds_map_exists(oPlayer.spawn_positions, _room_key)) {
+                                var _spawn = oPlayer.spawn_positions[? _room_key];
+                                oPlayer.x = _spawn.spawn_x;
+                                oPlayer.y = _spawn.spawn_y;
+                                oPlayer.movex = 0;
+                                oPlayer.movey = 0;
+                            }
+                        }
                         global.game_paused = false;
                         break;
                     case 2:  // Settings
                         global.pause_showing_settings = true;
                         break;
                     case 3:  // Quit
-                        room_goto(rMain_menu);
+                        // Destroy persistent player before going to main menu
+                        if (instance_exists(oPlayer)) {
+                            instance_destroy(oPlayer);
+                        }
                         global.game_paused = false;
+                        room_goto(rMain_menu);
                         break;
                 }
             }

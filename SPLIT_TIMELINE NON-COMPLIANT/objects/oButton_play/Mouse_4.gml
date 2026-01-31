@@ -1,4 +1,4 @@
 // Inherit the parent event
 event_inherited();
 
-room_goto(rPlaystage);
+room_goto(rTutorial_1);

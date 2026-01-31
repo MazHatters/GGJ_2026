@@ -1,8 +1,8 @@
 movex = 0;
 movey = 0;
 
-movespd = 10;
-grav = 1.1;
+movespd = 15;
+grav = 1.2;
 fast_fall_speed = 2.5; // Extra downward acceleration when holding S
 air_friction = 0.15; // Momentum decay in air (lower = more slide)
 hurt = false;

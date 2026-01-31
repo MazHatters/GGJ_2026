@@ -1,6 +1,8 @@
 var layer_id_a = layer_get_id("World_A");
 var layer_id_b = layer_get_id("World_B");
 	
+if (!instance_exists(oPlayer))
+	return ;
 
 if (oPlayer.mask_on == true)
 {

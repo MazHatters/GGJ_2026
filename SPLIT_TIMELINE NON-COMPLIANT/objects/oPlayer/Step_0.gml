@@ -41,7 +41,7 @@ if (_grounded) {
 
 // Jump
 if (_grounded && jump)
-    movey = -20;
+    movey = -30;
 
 // Mask cooldown countdown
 if (mask_cooldown > 0) {
@@ -68,7 +68,7 @@ if (mask_on && place_meeting(x, y, oTest_b)) _stuck_inst = instance_place(x, y, 
 
 if (_stuck_inst != noone) {
     // Player is 64x64, origin is center (32px offset)
-    var _half = 32;
+    var _half = 64;
     var _padding = 1; // Small buffer to ensure we're fully outside
     
     // Calculate snap positions for each direction (where player CENTER needs to be)

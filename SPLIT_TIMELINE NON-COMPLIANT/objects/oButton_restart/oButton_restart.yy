@@ -34,8 +34,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"sButton",
-    "path":"sprites/sButton/sButton.yy",
+    "name":"sButton_normal",
+    "path":"sprites/sButton_normal/sButton_normal.yy",
   },
   "spriteMaskId":null,
   "visible":true,
