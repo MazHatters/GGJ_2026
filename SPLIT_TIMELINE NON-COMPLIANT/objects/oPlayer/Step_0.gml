@@ -1,52 +1,129 @@
+// Exit if game is paused
+if (global.game_paused) exit;
+
 var left = keyboard_check(ord("A")) || keyboard_check(vk_left);
 var right = keyboard_check(ord("D")) || keyboard_check(vk_right);
 var jump = keyboard_check(ord("W")) || keyboard_check(vk_up);
+var down = keyboard_check(ord("S")) || keyboard_check(vk_down);
 var interact = keyboard_check(ord("E"));
 var mask_switch = keyboard_check_pressed(vk_space);
 
+// Check if grounded
+var _grounded = place_meeting(x, y + 1, oTest_platforms) 
+             || place_meeting(x, y + 1, oDoor)
+             || (!mask_on && place_meeting(x, y + 1, oTest_a))
+             || (mask_on && place_meeting(x, y + 1, oTest_b));
 
-movey += grav;
-movex = (right - left) * movespd;
+// Gravity and fast fall
+if (down && !_grounded) {
+    movey += grav + fast_fall_speed; // Fast fall when holding down in air
+} else {
+    movey += grav;
+}
 
-if (place_meeting(x,y + 1, oTest_platforms) && jump)
-	movey = -20;
-if (!mask_on && place_meeting(x,y + 1, oTest_a) && jump)
-	movey = -20;
-if (mask_on && place_meeting(x,y + 1, oTest_b) && jump)
-	movey = -20;
+// Horizontal movement with air momentum
+if (_grounded) {
+    // On ground: direct control
+    movex = (right - left) * movespd;
+} else {
+    // In air: apply input but preserve momentum
+    var _input = (right - left);
+    if (_input != 0) {
+        // Accelerate toward input direction
+        movex += _input * (movespd * 0.3); // 30% air control
+        movex = clamp(movex, -movespd, movespd); // Cap at max speed
+    } else {
+        // No input: apply air friction to gradually slow down
+        movex *= (1 - air_friction);
+        if (abs(movex) < 0.1) movex = 0; // Stop tiny movements
+    }
+}
 
-if (mask_switch)
+// Jump
+if (_grounded && jump)
+    movey = -20;
+
+// Mask cooldown countdown
+if (mask_cooldown > 0) {
+    mask_cooldown -= 1 / room_speed;
+    if (mask_cooldown < 0) mask_cooldown = 0;
+}
+
+// Mask switch with cooldown
+if (mask_switch && mask_cooldown <= 0)
 {
 	if (mask_on == false)
 		mask_on = true;
 	else
 		mask_on = false;
+	
+	// Start cooldown
+	mask_cooldown = mask_cooldown_time;
 }
 
-// PURE PROXIMITY EXTRACTION - NO BIAS, NO MERCY
+// INSTANT SNAP EXTRACTION - Finds valid space, avoids global platforms
 var _stuck_inst = noone;
 if (!mask_on && place_meeting(x, y, oTest_a)) _stuck_inst = instance_place(x, y, oTest_a);
 if (mask_on && place_meeting(x, y, oTest_b)) _stuck_inst = instance_place(x, y, oTest_b);
 
 if (_stuck_inst != noone) {
-    var _push_spd = 12;
-
-    // We calculate the distance required for the PLAYER'S EDGES to clear the BLOCK'S EDGES
     // Player is 64x64, origin is center (32px offset)
-    var _dist_to_left   = abs((x + 32) - _stuck_inst.bbox_left);
-    var _dist_to_right  = abs((x - 32) - _stuck_inst.bbox_right);
-    var _dist_to_top    = abs((y + 32) - _stuck_inst.bbox_top);
-    var _dist_to_bottom = abs((y - 32) - _stuck_inst.bbox_bottom);
-
-    // Find the absolute shortest path to freedom
-    var _min_d = min(_dist_to_left, _dist_to_right, _dist_to_top, _dist_to_bottom);
-
-    // Execute the nudge toward the closest exit
-    if (_min_d == _dist_to_left)       x -= _push_spd;
-    else if (_min_d == _dist_to_right) x += _push_spd;
-    else if (_min_d == _dist_to_top)    y -= _push_spd;
-    else if (_min_d == _dist_to_bottom) y += _push_spd;
-
+    var _half = 32;
+    var _padding = 1; // Small buffer to ensure we're fully outside
+    
+    // Calculate snap positions for each direction (where player CENTER needs to be)
+    var _snap_left   = _stuck_inst.bbox_left - _half - _padding;
+    var _snap_right  = _stuck_inst.bbox_right + _half + _padding;
+    var _snap_top    = _stuck_inst.bbox_top - _half - _padding;
+    var _snap_bottom = _stuck_inst.bbox_bottom + _half + _padding;
+    
+    // Calculate distances to each snap position
+    var _dist_left   = abs(x - _snap_left);
+    var _dist_right  = abs(x - _snap_right);
+    var _dist_top    = abs(y - _snap_top);
+    var _dist_bottom = abs(y - _snap_bottom);
+    
+    // Build array of [distance, direction, snap_x, snap_y] sorted by distance
+    var _options = [
+        [_dist_left,   0, _snap_left,  y],
+        [_dist_right,  1, _snap_right, y],
+        [_dist_top,    2, x, _snap_top],
+        [_dist_bottom, 3, x, _snap_bottom]
+    ];
+    
+    // Sort by distance (bubble sort for 4 elements)
+    for (var i = 0; i < 3; i++) {
+        for (var j = 0; j < 3 - i; j++) {
+            if (_options[j][0] > _options[j+1][0]) {
+                var _temp = _options[j];
+                _options[j] = _options[j+1];
+                _options[j+1] = _temp;
+            }
+        }
+    }
+    
+    // Try each option in order of distance, pick first valid one
+    var _snapped = false;
+    for (var i = 0; i < 4 && !_snapped; i++) {
+        var _try_x = _options[i][2];
+        var _try_y = _options[i][3];
+        
+        // Check if this position collides with global platforms or doors
+        var _blocked = place_meeting(_try_x, _try_y, oTest_platforms) 
+                    || place_meeting(_try_x, _try_y, oDoor);
+        
+        // Also check if we'd still be inside any world-specific block
+        if (!_blocked && !mask_on && place_meeting(_try_x, _try_y, oTest_a)) _blocked = true;
+        if (!_blocked && mask_on && place_meeting(_try_x, _try_y, oTest_b)) _blocked = true;
+        
+        if (!_blocked) {
+            // Valid position found - INSTANT SNAP
+            x = _try_x;
+            y = _try_y;
+            _snapped = true;
+        }
+    }
+    
     // Neutralize standard movement to prevent logic conflicts
     movex = 0;
     movey = 0;

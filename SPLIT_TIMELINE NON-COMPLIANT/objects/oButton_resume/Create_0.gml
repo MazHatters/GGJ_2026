@@ -1,0 +1,4 @@
+// Set text and scale
+text = "Resume";
+image_xscale = 8.0;
+image_yscale = 1.5;

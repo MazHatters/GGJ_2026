@@ -3,5 +3,12 @@ movey = 0;
 
 movespd = 10;
 grav = 1.1;
+fast_fall_speed = 2.5; // Extra downward acceleration when holding S
+air_friction = 0.15; // Momentum decay in air (lower = more slide)
 hurt = false;
 mask_on = false;
+
+// Mask cooldown system
+mask_cooldown = 0;
+mask_cooldown_time = 0.5; // 0.5 seconds cooldown
+

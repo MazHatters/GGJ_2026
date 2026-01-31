@@ -2,5 +2,6 @@
 event_inherited();
 
 if (keyboard_check_pressed(ord("E"))) {
-	on = true
+	if (on == false)
+		on = true
 }

@@ -7,11 +7,25 @@
   "inheritLayers":false,
   "instanceCreationOrder":[
     {"name":"inst_2672FE45","path":"rooms/rSetting/rSetting.yy",},
+    {"name":"inst_FPS30","path":"rooms/rSetting/rSetting.yy",},
+    {"name":"inst_FPS60","path":"rooms/rSetting/rSetting.yy",},
+    {"name":"inst_FPSUncap","path":"rooms/rSetting/rSetting.yy",},
+    {"name":"inst_FPSTitle","path":"rooms/rSetting/rSetting.yy",},
   ],
   "isDnd":false,
   "layers":[
     {"$GMRInstanceLayer":"","%Name":"Instances","depth":0,"effectEnabled":true,"effectType":null,"gridX":32,"gridY":32,"hierarchyFrozen":false,"inheritLayerDepth":false,"inheritLayerSettings":false,"inheritSubLayers":true,"inheritVisibility":true,"instances":[
         {"$GMRInstance":"v4","%Name":"inst_2672FE45","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_2672FE45","objectId":{"name":"oButton_back","path":"objects/oButton_back/oButton_back.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":8.0,"scaleY":1.5,"x":672.0,"y":598.0,},
+        {"$GMRInstance":"v4","%Name":"inst_FPSTitle","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_FPSTitle","objectId":{"name":"oText_fps_title","path":"objects/oText_fps_title/oText_fps_title.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":672.0,"y":250.0,},
+        {"$GMRInstance":"v4","%Name":"inst_FPS30","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_FPS30","objectId":{"name":"oButton_fps30","path":"objects/oButton_fps30/oButton_fps30.yy",},"properties":[
+            {"$GMOverriddenProperty":"v1","%Name":"","name":"","objectId":{"name":"oButton_parent","path":"objects/oButton_parent/oButton_parent.yy",},"propertyId":{"name":"text","path":"objects/oButton_parent/oButton_parent.yy",},"resourceType":"GMOverriddenProperty","resourceVersion":"2.0","value":"30 FPS",},
+          ],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":4.0,"scaleY":1.5,"x":416.0,"y":350.0,},
+        {"$GMRInstance":"v4","%Name":"inst_FPS60","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_FPS60","objectId":{"name":"oButton_fps60","path":"objects/oButton_fps60/oButton_fps60.yy",},"properties":[
+            {"$GMOverriddenProperty":"v1","%Name":"","name":"","objectId":{"name":"oButton_parent","path":"objects/oButton_parent/oButton_parent.yy",},"propertyId":{"name":"text","path":"objects/oButton_parent/oButton_parent.yy",},"resourceType":"GMOverriddenProperty","resourceVersion":"2.0","value":"60 FPS",},
+          ],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":4.0,"scaleY":1.5,"x":672.0,"y":350.0,},
+        {"$GMRInstance":"v4","%Name":"inst_FPSUncap","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_FPSUncap","objectId":{"name":"oButton_fpsUncapped","path":"objects/oButton_fpsUncapped/oButton_fpsUncapped.yy",},"properties":[
+            {"$GMOverriddenProperty":"v1","%Name":"","name":"","objectId":{"name":"oButton_parent","path":"objects/oButton_parent/oButton_parent.yy",},"propertyId":{"name":"text","path":"objects/oButton_parent/oButton_parent.yy",},"resourceType":"GMOverriddenProperty","resourceVersion":"2.0","value":"Uncapped",},
+          ],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":4.0,"scaleY":1.5,"x":928.0,"y":350.0,},
       ],"layers":[],"name":"Instances","properties":[],"resourceType":"GMRInstanceLayer","resourceVersion":"2.0","userdefinedDepth":false,"visible":true,},
     {"$GMRBackgroundLayer":"","%Name":"Background","animationFPS":15.0,"animationSpeedType":0,"colour":4278231296,"depth":100,"effectEnabled":true,"effectType":null,"gridX":32,"gridY":32,"hierarchyFrozen":false,"hspeed":0.0,"htiled":false,"inheritLayerDepth":false,"inheritLayerSettings":false,"inheritSubLayers":true,"inheritVisibility":true,"layers":[],"name":"Background","properties":[],"resourceType":"GMRBackgroundLayer","resourceVersion":"2.0","spriteId":null,"stretch":false,"userdefinedAnimFPS":false,"userdefinedDepth":false,"visible":true,"vspeed":0.0,"vtiled":false,"x":0,"y":0,},
   ],
