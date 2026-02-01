@@ -8,8 +8,8 @@
   "name":"oWorld_swap",
   "overriddenProperties":[],
   "parent":{
-    "name":"Main objects",
-    "path":"folders/Main objects.yy",
+    "name":"Persistents",
+    "path":"folders/Main objects/Persistents.yy",
   },
   "parentObjectId":null,
   "persistent":false,

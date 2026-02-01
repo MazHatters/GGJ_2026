@@ -9,8 +9,8 @@
   "name":"oButton_restart",
   "overriddenProperties":[],
   "parent":{
-    "name":"Main objects",
-    "path":"folders/Main objects.yy",
+    "name":"Buttons",
+    "path":"folders/Main objects/Buttons.yy",
   },
   "parentObjectId":{
     "name":"oButton_parent",
