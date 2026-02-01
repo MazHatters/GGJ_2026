@@ -21,6 +21,14 @@ if (oPlayer.mask_on == true)
 	layer_x(fan_2, lerp(0, camera_get_view_x(view_camera[0]), 0.4));
 	layer_x(fan_3, lerp(0, camera_get_view_x(view_camera[0]), 0.6));
 	layer_x(fan_4, lerp(0, camera_get_view_x(view_camera[0]), 0.8));
+	
+	if (room == rDrop)
+	{
+		layer_y(fan_1, lerp(0, camera_get_view_y(view_camera[0]), 0.2));
+		layer_y(fan_2, lerp(0, camera_get_view_y(view_camera[0]), 0.4));
+		layer_y(fan_3, lerp(0, camera_get_view_y(view_camera[0]), 0.6));
+		layer_y(fan_4, lerp(0, camera_get_view_y(view_camera[0]), 0.8));
+	}
 }
 else if (oPlayer.mask_on == false)
 {
@@ -33,4 +41,9 @@ else if (oPlayer.mask_on == false)
 	
 	layer_x(cyber_front, lerp(0, camera_get_view_x(view_camera[0]), 0.4));
 	layer_x(cyber_back,  lerp(0, camera_get_view_x(view_camera[0]), 0.8));
+	if (room == rDrop)
+	{
+		layer_y(cyber_front, lerp(0, camera_get_view_y(view_camera[0]), 0.4));
+		layer_y(cyber_back, lerp(0, camera_get_view_y(view_camera[0]), 0.8));
+	}
 }
