@@ -197,3 +197,10 @@ for (var i = 0; i < abs(movey); i++)
         break;
 	}
 }
+
+// Handle animations
+var dir = right - left;
+
+if (dir != 0)
+	image_xscale = dir;
+
