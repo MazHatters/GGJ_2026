@@ -9,8 +9,8 @@
   "name":"oTerminal_parent",
   "overriddenProperties":[],
   "parent":{
-    "name":"Main objects",
-    "path":"folders/Main objects.yy",
+    "name":"Parents",
+    "path":"folders/Main objects/Parents.yy",
   },
   "parentObjectId":null,
   "persistent":false,

@@ -57,6 +57,10 @@ if (_physically_grounded) {
 if (jump && coyote_time_timer > 0) {
     movey = -30;
     coyote_time_timer = 0; // Exhaust timer to prevent double-jumps
+
+	// --- AUDIO SIGNAL: JUMP ---
+	// Priority set to 10 to ensure it overrides background noise
+	audio_play_sound(soJump, 10, false, 1, 0, random_range(0.8, 1.2));
 }
 
 // --- SECTION 4: MASK UTILITY ---
@@ -222,11 +226,16 @@ if (_physically_grounded) {
 else 
 {
     // AIRBORNE OPERATIONS
-    // Sir, if you have a jump sprite, insert it here!
-    //sprite_index = sPlayer_jump; 
+    image_speed = 1; // Animation is active
     
-    // Static frame based on vertical velocity
-    //image_speed = 0;
-    //if (movey < 0) image_index = 0; // Rising frame
-    //else image_index = 1;          // Falling frame
+    if (movey < 0) 
+    {
+        // ASCENDING: Upward momentum detected
+        sprite_index = sPlayer_jump;
+    } 
+    else 
+    {
+        // DESCENDING: Gravity has reclaimed the player
+        sprite_index = sPlayer_fall;
+    }
 }

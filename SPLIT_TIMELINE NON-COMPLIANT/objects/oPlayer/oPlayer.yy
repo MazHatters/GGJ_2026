@@ -36,6 +36,9 @@
     "name":"sPlayer_idle",
     "path":"sprites/sPlayer_idle/sPlayer_idle.yy",
   },
-  "spriteMaskId":null,
+  "spriteMaskId":{
+    "name":"sPlayer_idle",
+    "path":"sprites/sPlayer_idle/sPlayer_idle.yy",
+  },
   "visible":true,
 }
