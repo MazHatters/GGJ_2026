@@ -199,8 +199,34 @@ for (var i = 0; i < abs(movey); i++)
 }
 
 // Handle animations
-var dir = right - left;
+// --- ORIENTATION & ANIMATION ---
+var _dir = right - left;
 
-if (dir != 0)
-	image_xscale = dir;
+// 1. DIRECTIONAL LOCK: Only update scale when there is active input
+if (_dir != 0) 
+    image_xscale = _dir;
 
+
+// 2. STATE DETERMINATION: Grounded vs. Airborne
+if (_physically_grounded) {
+    if (_dir != 0) {
+        // MOVING ON GROUND
+        sprite_index = sPlayer_run;
+        image_speed = 1;
+    } else {
+        // STATIONARY ON GROUND
+        sprite_index = sPlayer_idle;
+        image_speed = 1;
+    }
+}
+else 
+{
+    // AIRBORNE OPERATIONS
+    // Sir, if you have a jump sprite, insert it here!
+    //sprite_index = sPlayer_jump; 
+    
+    // Static frame based on vertical velocity
+    //image_speed = 0;
+    //if (movey < 0) image_index = 0; // Rising frame
+    //else image_index = 1;          // Falling frame
+}

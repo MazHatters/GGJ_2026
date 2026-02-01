@@ -25,8 +25,8 @@
   "nineSlice":null,
   "origin":4,
   "parent":{
-    "name":"Sprites",
-    "path":"folders/Sprites.yy",
+    "name":"Puzzle",
+    "path":"folders/Per stage parallax/Puzzle.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",
