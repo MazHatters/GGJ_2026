@@ -33,8 +33,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"sPlayer_temp",
-    "path":"sprites/sPlayer_temp/sPlayer_temp.yy",
+    "name":"sPlayer_idle",
+    "path":"sprites/sPlayer_idle/sPlayer_idle.yy",
   },
   "spriteMaskId":null,
   "visible":true,

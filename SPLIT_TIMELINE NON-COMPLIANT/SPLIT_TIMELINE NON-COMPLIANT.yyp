@@ -78,6 +78,7 @@
     {"id":{"name":"sParallax_fantasy_2","path":"sprites/sParallax_fantasy_2/sParallax_fantasy_2.yy",},},
     {"id":{"name":"sParallax_fantasy_3","path":"sprites/sParallax_fantasy_3/sParallax_fantasy_3.yy",},},
     {"id":{"name":"sParallax_fantasy_4","path":"sprites/sParallax_fantasy_4/sParallax_fantasy_4.yy",},},
+    {"id":{"name":"sPlayer_idle","path":"sprites/sPlayer_idle/sPlayer_idle.yy",},},
     {"id":{"name":"sPlayer_temp","path":"sprites/sPlayer_temp/sPlayer_temp.yy",},},
     {"id":{"name":"sTerminal","path":"sprites/sTerminal/sTerminal.yy",},},
     {"id":{"name":"sTest_a","path":"sprites/sTest_a/sTest_a.yy",},},
