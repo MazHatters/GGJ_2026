@@ -1,75 +1,76 @@
-// Exit if game is paused
+// --- SECTION 1: GLOBAL OVERRIDE ---
 if (global.game_paused) exit;
 
-// Exit and hide player if dead
 if (global.player_dead) {
     visible = false;
     exit;
+} else {
+    visible = true;
 }
 
-else if (!global.player_dead)
-	visible = true;
+// --- SECTION 2: SENSOR ARRAY ---
+var left         = keyboard_check(ord("A")) || keyboard_check(vk_left);
+var right        = keyboard_check(ord("D")) || keyboard_check(vk_right);
+var jump         = keyboard_check_pressed(ord("W")) || keyboard_check_pressed(vk_up); // PRESS check for precision
+var down         = keyboard_check(ord("S")) || keyboard_check(vk_down);
+var interact     = keyboard_check(ord("E"));
+var mask_switch  = keyboard_check_pressed(vk_space);
 
-var left = keyboard_check(ord("A")) || keyboard_check(vk_left);
-var right = keyboard_check(ord("D")) || keyboard_check(vk_right);
-var jump = keyboard_check(ord("W")) || keyboard_check(vk_up);
-var down = keyboard_check(ord("S")) || keyboard_check(vk_down);
-var interact = keyboard_check(ord("E"));
-var mask_switch = keyboard_check_pressed(vk_space);
+// THE COYOTE SENSOR: Check if physically touching any valid terrain
+var _physically_grounded = place_meeting(x, y + 1, oTest_platforms) 
+                         || place_meeting(x, y + 1, oDoor)
+                         || (!mask_on && place_meeting(x, y + 1, oTest_a))
+                         || (mask_on && place_meeting(x, y + 1, oTest_b));
 
-// Check if grounded
-var _grounded = place_meeting(x, y + 1, oTest_platforms) 
-             || place_meeting(x, y + 1, oDoor)
-             || (!mask_on && place_meeting(x, y + 1, oTest_a))
-             || (mask_on && place_meeting(x, y + 1, oTest_b));
+// UPDATE COYOTE TIMER
+if (_physically_grounded) {
+    coyote_time_timer = coyote_time_max; // Reset the grace window
+} else {
+    coyote_time_timer--; // Deplete the window
+}
 
+// --- SECTION 3: MOMENTUM & PHYSICS ---
 // Gravity and fast fall
-if (down && !_grounded) {
-    movey += grav + fast_fall_speed; // Fast fall when holding down in air
+if (down && !_physically_grounded) {
+    movey += grav + fast_fall_speed;
 } else {
     movey += grav;
 }
 
-// Horizontal movement with air momentum
-if (_grounded) {
-    // On ground: direct control
+// Horizontal Movement Logic
+if (_physically_grounded) {
+    // ON GROUND: Direct Control
     movex = (right - left) * movespd;
 } else {
-    // In air: apply input but preserve momentum
+    // IN AIR: Momentum-Based Control
     var _input = (right - left);
     if (_input != 0) {
-        // Accelerate toward input direction
-        movex += _input * (movespd * 0.3); // 30% air control
-        movex = clamp(movex, -movespd, movespd); // Cap at max speed
+        movex += _input * (movespd * 0.3);
+        movex = clamp(movex, -movespd, movespd);
     } else {
-        // No input: apply air friction to gradually slow down
         movex *= (1 - air_friction);
-        if (abs(movex) < 0.1) movex = 0; // Stop tiny movements
+        if (abs(movex) < 0.1) movex = 0;
     }
 }
 
-// Jump
-if (_grounded && jump)
+// JUMP EXECUTION: Utilizing Coyote Window
+if (jump && coyote_time_timer > 0) {
     movey = -30;
+    coyote_time_timer = 0; // Exhaust timer to prevent double-jumps
+}
 
-// Mask cooldown countdown
+// --- SECTION 4: MASK UTILITY ---
 if (mask_cooldown > 0) {
     mask_cooldown -= 1 / room_speed;
     if (mask_cooldown < 0) mask_cooldown = 0;
 }
 
-// Mask switch with cooldown
-if (mask_switch && mask_cooldown <= 0)
-{
-	if (mask_on == false)
-		mask_on = true;
-	else
-		mask_on = false;
-	
-	// Start cooldown
-	mask_cooldown = mask_cooldown_time;
+if (mask_switch && mask_cooldown <= 0) {
+    mask_on = !mask_on;
+    mask_cooldown = mask_cooldown_time;
 }
 
+// --- SECTION 5: EXTRACTION & COLLISION ---
 // INSTANT SNAP EXTRACTION - Finds valid space, avoids global platforms
 var _stuck_inst = noone;
 if (!mask_on && place_meeting(x, y, oTest_a)) _stuck_inst = instance_place(x, y, oTest_a);
