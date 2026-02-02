@@ -8,8 +8,8 @@
   "name":"oText_fps_title",
   "overriddenProperties":[],
   "parent":{
-    "name":"Main objects",
-    "path":"folders/Main objects.yy",
+    "name":"Not made by me",
+    "path":"folders/Main objects/Not made by me.yy",
   },
   "parentObjectId":null,
   "persistent":false,

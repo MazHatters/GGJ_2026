@@ -4,6 +4,7 @@ var fan_1 = layer_get_id("Fan_1");
 var fan_2 = layer_get_id("Fan_2");
 var fan_3 = layer_get_id("Fan_3");
 var fan_4 = layer_get_id("Fan_4");
+var hint = layer_get_id("Hint");
 
 if (!instance_exists(oPlayer))
 	exit ;
@@ -16,6 +17,9 @@ if (oPlayer.mask_on == true)
 	layer_set_visible(fan_4, true);
 	layer_set_visible(cyber_front, false);
 	layer_set_visible(cyber_back, false);
+	
+	if (room == rPuzzle)
+		layer_set_visible(hint, true);
 
 	layer_x(fan_1, lerp(0, camera_get_view_x(view_camera[0]), 0.2));
 	layer_x(fan_2, lerp(0, camera_get_view_x(view_camera[0]), 0.4));
@@ -38,6 +42,9 @@ else if (oPlayer.mask_on == false)
 	layer_set_visible(fan_2, false);
 	layer_set_visible(fan_3, false);
 	layer_set_visible(fan_4, false);
+	
+	if (room == rPuzzle)
+		layer_set_visible(hint, false);
 	
 	layer_x(cyber_front, lerp(0, camera_get_view_x(view_camera[0]), 0.4));
 	layer_x(cyber_back,  lerp(0, camera_get_view_x(view_camera[0]), 0.8));

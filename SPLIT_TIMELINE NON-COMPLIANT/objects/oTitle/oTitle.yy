@@ -6,8 +6,8 @@
   "name":"oTitle",
   "overriddenProperties":[],
   "parent":{
-    "name":"Main objects",
-    "path":"folders/Main objects.yy",
+    "name":"Main menu",
+    "path":"folders/Main objects/Main menu.yy",
   },
   "parentObjectId":null,
   "persistent":false,

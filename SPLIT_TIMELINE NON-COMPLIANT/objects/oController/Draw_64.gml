@@ -129,7 +129,7 @@ if (global.game_paused && room != rMain_menu && room != rPause_menu) {
             // Draw button text
             draw_set_halign(fa_center);
             draw_set_valign(fa_middle);
-            draw_set_color(c_white);
+            draw_set_color(c_black); // <- TESTING COLOURS
             draw_text(_center_x, _button.y, _button.text);
             
             // Handle click

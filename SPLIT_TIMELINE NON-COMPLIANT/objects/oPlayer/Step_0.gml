@@ -17,7 +17,7 @@ var interact     = keyboard_check(ord("E"));
 var mask_switch  = keyboard_check_pressed(vk_space);
 
 // THE COYOTE SENSOR: Check if physically touching any valid terrain
-var _physically_grounded = place_meeting(x, y + 1, oTest_platforms) 
+var _physically_grounded = place_meeting(x, y + 1, oGlobal_platforms) 
                          || place_meeting(x, y + 1, oDoor)
                          || (!mask_on && place_meeting(x, y + 1, oTest_a))
                          || (mask_on && place_meeting(x, y + 1, oTest_b));
@@ -123,7 +123,7 @@ if (_stuck_inst != noone) {
         var _try_y = _options[i][3];
         
         // Check if this position collides with global platforms or doors
-        var _blocked = place_meeting(_try_x, _try_y, oTest_platforms) 
+        var _blocked = place_meeting(_try_x, _try_y, oGlobal_platforms) 
                     || place_meeting(_try_x, _try_y, oDoor);
         
         // Also check if we'd still be inside any world-specific block
@@ -150,7 +150,7 @@ for (var i = 0; i < abs(movex); i++)
     var _collision = false;
 
     // 1. Check Permanent Platforms
-    if (place_meeting(_target_x, y, oTest_platforms))
+    if (place_meeting(_target_x, y, oGlobal_platforms))
         _collision = true;
 		
 	
@@ -181,7 +181,7 @@ for (var i = 0; i < abs(movey); i++)
     var _target_y = y + sign(movey);
     var _collision = false;
 
-    if (place_meeting(x, _target_y, oTest_platforms))
+    if (place_meeting(x, _target_y, oGlobal_platforms))
         _collision = true;
 		
     if (place_meeting(x, _target_y, oDoor))

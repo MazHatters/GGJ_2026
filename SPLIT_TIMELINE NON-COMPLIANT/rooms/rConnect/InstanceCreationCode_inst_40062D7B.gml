@@ -1,0 +1,1 @@
+instruction = "Time to climb (:";
