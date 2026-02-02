@@ -11,7 +11,7 @@
   "overriddenProperties":[],
   "parent":{
     "name":"Parents",
-    "path":"folders/Main objects/Parents.yy",
+    "path":"folders/Essential objects/Parents.yy",
   },
   "parentObjectId":null,
   "persistent":false,

@@ -28,8 +28,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"sTest_a",
-    "path":"sprites/sTest_a/sTest_a.yy",
+    "name":"sCyber_tile",
+    "path":"sprites/sCyber_tile/sCyber_tile.yy",
   },
   "spriteMaskId":null,
   "visible":true,

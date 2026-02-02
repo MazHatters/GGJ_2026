@@ -1,4 +1,4 @@
-//targetx = ;
-//targety = ;
+targetx = 160;
+targety = 2560;
 
-targetroom = rBoss;
+targetroom = rAnwar;

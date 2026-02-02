@@ -11,7 +11,7 @@
   ],
   "parent":{
     "name":"Buttons",
-    "path":"folders/Main objects/Buttons.yy",
+    "path":"folders/Essential objects/Buttons.yy",
   },
   "parentObjectId":{
     "name":"oButton_parent",

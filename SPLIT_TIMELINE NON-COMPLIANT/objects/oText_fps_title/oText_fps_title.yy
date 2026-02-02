@@ -9,7 +9,7 @@
   "overriddenProperties":[],
   "parent":{
     "name":"Not made by me",
-    "path":"folders/Main objects/Not made by me.yy",
+    "path":"folders/Essential objects/Not made by me.yy",
   },
   "parentObjectId":null,
   "persistent":false,

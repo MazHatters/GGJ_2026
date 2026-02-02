@@ -9,8 +9,8 @@
   "name":"oTerminal",
   "overriddenProperties":[],
   "parent":{
-    "name":"Global world",
-    "path":"folders/Global world.yy",
+    "name":"Global world objects",
+    "path":"folders/Global world objects.yy",
   },
   "parentObjectId":{
     "name":"oTerminal_parent",

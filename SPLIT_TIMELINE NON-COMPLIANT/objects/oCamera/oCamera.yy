@@ -10,7 +10,7 @@
   "overriddenProperties":[],
   "parent":{
     "name":"Persistents",
-    "path":"folders/Main objects/Persistents.yy",
+    "path":"folders/Essential objects/Persistents.yy",
   },
   "parentObjectId":null,
   "persistent":false,

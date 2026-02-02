@@ -7,7 +7,7 @@
   "overriddenProperties":[],
   "parent":{
     "name":"Main menu",
-    "path":"folders/Main objects/Main menu.yy",
+    "path":"folders/Essential objects/Main menu.yy",
   },
   "parentObjectId":null,
   "persistent":false,

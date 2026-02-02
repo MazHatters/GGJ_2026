@@ -58,8 +58,6 @@ Temporary Items
 *.resource_order
 *.old
 
-# GameMaker executables
-*.exe
 
 # GMRT build directory
 Build
