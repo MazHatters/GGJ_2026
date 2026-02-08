@@ -1,1 +1,2 @@
-terminal_id = 3
+colour = sTerminal_blue;
+terminal_id = 3;

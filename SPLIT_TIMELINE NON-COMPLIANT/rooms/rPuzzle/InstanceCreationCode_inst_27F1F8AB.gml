@@ -1,1 +1,1 @@
-instruction = "3";
+instruction = "Red, green, blue";
